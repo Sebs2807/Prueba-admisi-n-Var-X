@@ -12,7 +12,49 @@ API RESTful desarrollada en Python/Django para gestionar listas tipo ranking con
 ✅ **Dockerizado** con docker-compose  
 ✅ **Documentación** con Django REST Framework
 
-## 🚀 Inicio Rápido
+## 🚀 Ejecución
+
+Puedes ejecutar el proyecto de dos formas: usando **Docker** (recomendado) o **Manualmente**.
+
+### Opción 1: Docker (Recomendado)
+
+1. **Configurar variables de entorno**:
+   Crear el archivo de variables de entorno teniendo en cuenta el ejemplo dado:
+   ```bash
+   cp .env.example .env
+   ```
+   Edita el archivo `.env` y asegúrate de que las credenciales coincidan con las de `docker-compose.yml`:
+   ```env
+   DB_HOST=db
+   DB_USER=varx_user
+   DB_PASSWORD=supersecret
+   DB_NAME=varx_db
+   ```
+
+2. **Iniciar servicios**:
+   ```bash
+   docker-compose up --build
+   ```
+   La API estará disponible en `http://localhost:8000`.
+
+### Opción 2: Ejecución Manual
+
+1. **Instalar dependencias**:
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+2. **Configurar base de datos**:
+   - Asegúrate de tener PostgreSQL corriendo.
+   - Crea una base de datos y usuario.
+   - Configura el archivo `.env` con tus credenciales locales (usa `localhost` como DB_HOST).
+
+3. **Ejecutar migraciones y servidor**:
+   ```bash
+   python manage.py migrate
+   python manage.py runserver
+   ```
+   La API estará disponible en `http://localhost:8000`.
 
 
 ## 🔧 Configuración
